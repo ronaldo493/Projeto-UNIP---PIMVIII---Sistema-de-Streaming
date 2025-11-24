@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlayMusicArtista.Playlist.PlaylistDetalhesPage"
+             Title="Detalhes da Playlist">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <!-- Título -->
+        <Label x:Name="lblNomePlaylist"
+               FontSize="28"
+               HorizontalOptions="Center" />
+
+        <!-- Quantidade -->
+        <Label x:Name="lblQtd"
+               FontSize="14"
+               Opacity="0.7"
+               HorizontalOptions="Center" />
+
+        <!-- Botões -->
+        <HorizontalStackLayout Spacing="15"
+                               HorizontalOptions="Center">
+            <Button Text="Editar Nome"
+                    Clicked="EditarNome_Clicked"/>
+
+            <Button Text="Adicionar Música"
+                    Clicked="Adicionar_Clicked"/>
+
+            <Button Text="Comentários"
+                    Clicked="Comentarios_Clicked"/>
+        </HorizontalStackLayout>
+
+
+        <!-- LISTA DE MÚSICAS -->
+        <CollectionView x:Name="listaMusicas"
+                        SelectionMode="Single">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Frame CornerRadius="12"
+                           Padding="10"
+                           Margin="0,6"
+                           HasShadow="True"
+                           BorderColor="#555"
+                           BackgroundColor="#1F1F1F">
+
+                        <Grid Padding="5"
+                              ColumnDefinitions="80,*,Auto"
+                              RowDefinitions="Auto,Auto"
+                              ColumnSpacing="10">
+
+                            <!-- IMAGEM -->
+                            <Image Grid.RowSpan="2"
+                                   Source="{Binding FotoPerfil}"
+                                   Aspect="AspectFill"
+                                   WidthRequest="65"
+                                   HeightRequest="65"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center"/>
+
+                            <!-- TÍTULO -->
+                            <Label Grid.Column="1"
+                                   Grid.Row="0"
+                                   Text="{Binding Nome}"
+                                   FontSize="18"
+                                   TextColor="White"
+                                   FontAttributes="Bold"/>
+
+                            <!-- AUTOR -->
+                            <Label Grid.Column="1"
+                                   Grid.Row="1"
+                                   Text="{Binding NomeCriador}"
+                                   FontSize="14"
+                                   TextColor="#CCCCCC"/>
+
+                            <!-- BOTOES -->
+                            <VerticalStackLayout Grid.Column="2"
+                                                 Grid.RowSpan="2"
+                                                 Spacing="8"
+                                                 VerticalOptions="Center">
+
+                                <Button Text="Abrir"
+                                        Padding="8"
+                                        Clicked="AbrirMusica_Clicked"/>
+                                
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Frame>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

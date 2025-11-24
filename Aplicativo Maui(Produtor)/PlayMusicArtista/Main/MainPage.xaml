@@ -1,0 +1,182 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:SideMenu="clr-namespace:PlayMusicArtista.SideMenu"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:converters="clr-namespace:PlayMusicArtista.Converters"
+             x:Class="PlayMusicArtista.MainPage"
+             BackgroundColor="{DynamicResource PageBackgroundColor}"
+             Title="PlayMusic">
+
+    <!-- Converters -->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:Base64ToImageConverter x:Key="Base64ToImageConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="60" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- MENU -->
+        <SideMenu:SideMenu x:Name="Menu" Grid.Column="0" />
+
+        <!-- CONTEÚDO -->
+        <ScrollView Grid.Column="1" Padding="20">
+            
+            <VerticalStackLayout Spacing="20">
+
+                <!-- PLAYLISTS -->
+                <toolkit:Expander x:Name="PlaylistsExpander" IsExpanded="true">
+                    <toolkit:Expander.Header>
+                        <Label Text="Playlists" FontSize="24" FontAttributes="Bold"/>
+                    </toolkit:Expander.Header>
+
+                    <toolkit:Expander.Content>
+                        <CollectionView x:Name="PlaylistsCollection"
+                                        ItemsLayout="VerticalList"
+                                        ItemSizingStrategy="MeasureAllItems">
+
+                            <!-- Mensagem quando não houver itens -->
+                            <CollectionView.EmptyView>
+                                <VerticalStackLayout Padding="20" HorizontalOptions="Center">
+                                    <Label Text="Você ainda não tem playlists."
+                                           TextColor="#CCCCCC"
+                                           FontSize="16"
+                                           HorizontalTextAlignment="Center"/>
+                                </VerticalStackLayout>
+                            </CollectionView.EmptyView>
+                            
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Frame CornerRadius="12"
+                                           Padding="6"
+                                           Margin="0,2"
+                                           HasShadow="True"
+                                           BorderColor="#555"
+                                           BackgroundColor="#1F1F1F">
+
+                                        <!-- Gestures -->
+                                        <Frame.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Tapped="OnPlaylistClicked"
+                                                CommandParameter="{Binding Id}" />
+
+                                            <PointerGestureRecognizer
+                                                PointerEntered="OnItemPointerEntered"
+                                                PointerExited="OnItemPointerExited"/>
+                                        </Frame.GestureRecognizers>
+
+                                        <Grid ColumnSpacing="10"
+                                              ColumnDefinitions="80,*,Auto"
+                                              RowDefinitions="Auto,Auto">
+
+                                            <Frame CornerRadius="12"
+                                                   HeightRequest="70"
+                                                   WidthRequest="70"
+                                                   Padding="0"
+                                                   BackgroundColor="Transparent">
+                                                <Image Aspect="AspectFill"
+                                                       Source="{Binding FotoPLaylist, Converter={StaticResource Base64ToImageConverter}}"/>
+                                            </Frame>
+
+                                            <Label Grid.Column="1"
+                                                   Grid.Row="0"
+                                                   Text="{Binding Nome}"
+                                                   FontSize="18"
+                                                   FontAttributes="Bold"
+                                                   TextColor="White"/>
+
+                                            <Label Grid.Column="1"
+                                                   Grid.Row="1"
+                                                   Text="{Binding NomeCriador}"
+                                                   FontSize="14"
+                                                   TextColor="#CCCCCC"/>
+                                        </Grid>
+
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </toolkit:Expander.Content>
+                </toolkit:Expander>
+
+                <!-- TOP 10 -->
+                <toolkit:Expander x:Name="Top10Expander" IsExpanded="true">
+                    <toolkit:Expander.Header>
+                        <Label Text="Top 10 Mais Tocadas" FontSize="24" FontAttributes="Bold"/>
+                    </toolkit:Expander.Header>
+
+                    <toolkit:Expander.Content>
+                        <CollectionView x:Name="Top10Collection"
+                                        ItemsLayout="VerticalList"
+                                        ItemSizingStrategy="MeasureAllItems">
+
+                            <!-- Mensagem quando não houver itens -->
+                            <CollectionView.EmptyView>
+                                <VerticalStackLayout Padding="20" HorizontalOptions="Center">
+                                    <Label Text="Você ainda não tem músicas no Top 10."
+                                           TextColor="#CCCCCC"
+                                           FontSize="16"
+                                           HorizontalTextAlignment="Center"/>
+                                </VerticalStackLayout>
+                            </CollectionView.EmptyView>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Frame CornerRadius="12"
+                                           Padding="6"
+                                           Margin="0,2"
+                                           HasShadow="True"
+                                           BorderColor="#555"
+                                           BackgroundColor="#1F1F1F">
+
+                                        <Frame.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnMusicaClicked"/>
+                                            <PointerGestureRecognizer PointerEntered="OnItemPointerEntered"
+                                                                      PointerExited="OnItemPointerExited"/>
+                                        </Frame.GestureRecognizers>
+
+                                        <Grid ColumnSpacing="10"
+                                              ColumnDefinitions="80,*,Auto"
+                                              RowDefinitions="Auto">
+
+                                            <!-- IMAGEM DA MÚSICA -->
+                                            <Frame CornerRadius="12"
+                                                   HeightRequest="70"
+                                                   WidthRequest="70"
+                                                   Padding="0"
+                                                   BackgroundColor="Transparent">
+                                                <Image Aspect="AspectFill"
+                                                       Source="{Binding Imagem, Converter={StaticResource Base64ToImageConverter}}"/>
+                                            </Frame>
+
+                                            <Label Grid.Column="1"
+                                                   Grid.Row="0"
+                                                   Text="{Binding Titulo}"
+                                                   FontSize="18"
+                                                   FontAttributes="Bold"
+                                                   TextColor="White"/>
+
+                                            <Label Grid.Column="2"
+                                                   Grid.Row="0"
+                                                   Text="{Binding Tipo}"
+                                                   FontSize="14"
+                                                   TextColor="#CCCCCC"/>
+                                        </Grid>
+
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </toolkit:Expander.Content>
+                </toolkit:Expander>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

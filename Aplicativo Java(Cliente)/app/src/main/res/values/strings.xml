@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">MusicPlay</string>
+    <string name="title_home">Home</string>
+    <string name="title_profile">Perfil</string>
+    <string name="title_logout">Sair</string>
+    <string name="play_button">Play Button</string>
+    <string name="title_playlist">Playlist</string>
+    <string name="title_comments">Comentários</string>
+    <string name="title_edit_profile">Editar Perfil</string>
+    <string name="title_now_playing">Tocando Agora</string>
+    <string name="title_change_password">Alterar Senha</string>
+</resources>

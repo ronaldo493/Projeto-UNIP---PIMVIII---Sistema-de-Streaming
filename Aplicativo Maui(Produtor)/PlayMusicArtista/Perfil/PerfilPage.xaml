@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:side="clr-namespace:PlayMusicArtista.SideMenu"
+             x:Class="PlayMusicArtista.Perfil.PerfilPage"
+             BackgroundColor="#1E1E1E">
+
+    <Grid>
+
+        <!-- COLUNAS: MENU + CONTEUDO -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="MenuColumn" Width="60"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- MENU LATERAL -->
+        <side:SideMenu x:Name="Menu" Grid.Column="0"/>
+
+        <!-- CONTEUDO (COLUNA PRINCIPAL) -->
+        <Grid Grid.Column="1">
+
+            <!-- BOTÃO VOLTAR -->
+            <Frame x:Name="FrameVoltar"
+                   CornerRadius="8"
+                   Padding="6"
+                   BackgroundColor="Transparent"
+                   BorderColor="Transparent"
+                   HasShadow="False"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Start"
+                   Margin="10">
+                <Image Source="back.png"
+                       WidthRequest="28"
+                       HeightRequest="28"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+
+                <Frame.GestureRecognizers>
+                    <!-- hover -->
+                    <PointerGestureRecognizer PointerEntered="FrameVoltar_PointerEntered"
+                                  PointerExited="FrameVoltar_PointerExited" />
+                    <!-- clique -->
+                    <TapGestureRecognizer Tapped="FrameVoltar_Tapped" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <!-- CONTEUDO DA PAGINA -->
+            <ScrollView Margin="0,60,0,0">
+                <VerticalStackLayout Padding="30" Spacing="20">
+
+                    <!-- FOTO DE PROFIL -->
+                    <Frame x:Name="FotoFrame"
+                           WidthRequest="130"
+                           HeightRequest="130"
+                           CornerRadius="999"
+                           HorizontalOptions="Center"
+                           BackgroundColor="#333"
+                           HasShadow="True">
+
+                        <Image x:Name="ImagemPerfil"
+                               Source="profile_placeholder.png"
+                               Aspect="AspectFill">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="Foto_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+
+                    </Frame>
+
+                    <!-- NOME -->
+                    <Label x:Name="LblNome"
+                           Text="Nome do Usuario"
+                           TextColor="White"
+                           FontSize="24"
+                           HorizontalOptions="Center" />
+
+                    <!-- EMAIL -->
+                    <Label x:Name="LblEmail"
+                           Text="email@email.com"
+                           TextColor="LightGray"
+                           FontSize="16"
+                           HorizontalOptions="Center" />
+
+                    <!-- BOTOES -->
+                    <Button Text="Editar Perfil"
+                            BackgroundColor="#444"
+                            TextColor="White"
+                            CornerRadius="10"
+                            HeightRequest="48"
+                            Clicked="BtnEditar_Clicked"/>
+
+                </VerticalStackLayout>
+            </ScrollView>
+
+        </Grid>
+    </Grid>
+
+</ContentPage>

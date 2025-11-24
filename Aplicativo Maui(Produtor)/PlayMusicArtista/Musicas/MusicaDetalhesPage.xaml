@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"   
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlayMusicArtista.Musicas.MusicaDetalhesPage"
+             Title="Detalhes da Musica">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <!-- Imagem / Capa -->
+        <Image x:Name="imgCapa"
+               HeightRequest="200"
+               Aspect="AspectFill"
+               HorizontalOptions="Center" />
+
+        <!-- Nome -->
+        <Label x:Name="lblNomeMusica"
+               FontSize="24"
+               HorizontalOptions="Center" />
+
+        <!-- Autor -->
+        <Label x:Name="lblAutor"
+               FontSize="16"
+               Opacity="0.7"
+               HorizontalOptions="Center" />
+
+        <!-- Player -->
+        <toolkit:MediaElement x:Name="mediaMusica" HeightRequest="60" />
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="PlayMusicArtista.Playlist.AdicionarPlaylistPage"
+    BackgroundColor="#1E1E1E"
+    Padding="20">
+
+    <VerticalStackLayout Spacing="15">
+
+        <Label Text="Criar Playlist"
+               FontSize="26"
+               FontAttributes="Bold"
+               TextColor="White"
+               HorizontalOptions="Center"/>
+
+        <!-- Nome -->
+        <Entry x:Name="NomePlaylistEntry"
+               Placeholder="Nome da playlist"
+               TextColor="White"
+               PlaceholderColor="#888"
+               FontSize="18"/>
+
+        <!-- Seleção da IMAGEM -->
+        <Button Text="Selecionar Imagem da Playlist"
+                Clicked="SelecionarImagem_Clicked"/>
+
+        <Image x:Name="PreviewImagem"
+               HeightRequest="150"
+               Aspect="AspectFill"
+               IsVisible="False"/>
+
+        <!-- Botão salvar -->
+        <Button Text="Salvar Playlist"
+                BackgroundColor="#6C63FF"
+                TextColor="White"
+                FontAttributes="Bold"
+                Clicked="Salvar_Clicked"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>

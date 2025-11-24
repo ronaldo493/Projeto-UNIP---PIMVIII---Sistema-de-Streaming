@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlayMusicArtista.Playlist.ComentariosPage"
+             Title="Comentarios da Playlist">
+
+    <VerticalStackLayout Padding="20" Spacing="12">
+
+        <Label x:Name="LblTitulo" Text="Comentarios" FontSize="20" HorizontalOptions="Center" />
+
+        <CollectionView x:Name="ComentariosCollection" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame CornerRadius="8" Padding="10" Margin="0,6" BackgroundColor="#222" HasShadow="False">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding nomeUsuario}" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="{Binding texto}" TextColor="#DDD" />
+                            <Label Text="{Binding dataCriacao}" FontSize="12" Opacity="0.7" HorizontalOptions="End" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

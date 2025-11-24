@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="PlayMusicArtista.csproj">
+    <Deploy />
+  </Project>
+</Solution>

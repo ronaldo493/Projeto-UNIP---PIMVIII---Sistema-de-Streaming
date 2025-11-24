@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlayMusicArtista.Login.LoginPage"
+             BackgroundColor="{DynamicResource PageBackgroundColor}"
+             Title="Login">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="30,20,30,0"
+            Spacing="20"
+            VerticalOptions="Start">
+
+            <!-- LOGO -->
+            <Image Source="logo.png"
+                   HeightRequest="220"
+                   HorizontalOptions="Center" />
+
+            <!-- Título -->
+            <Label Text="Bem-vindo"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+            
+            <!-- Campo de Email -->
+            <Frame CornerRadius="8"
+                   Padding="10"
+                   HasShadow="False"
+                   BackgroundColor="#F5F5F5">
+                <Entry
+                    x:Name="EmailEntry"
+                    Placeholder="Email"
+                    Keyboard="Email"
+                    BackgroundColor="Transparent"
+                    TextColor="Black"
+                    PlaceholderColor="#888"
+                    ClearButtonVisibility="WhileEditing"/>
+            </Frame>
+
+            <!-- Campo de Senha -->
+            <Frame CornerRadius="8"
+                   Padding="0"
+                   HasShadow="False"
+                   BackgroundColor="#F5F5F5">
+                <Grid HeightRequest="50" Padding="10,0">
+                    <Entry
+                        x:Name="PasswordEntry"
+                        Placeholder="Senha"
+                        IsPassword="True"
+                        BackgroundColor="Transparent"
+                        TextColor="Black"
+                        PlaceholderColor="#888"
+                        ClearButtonVisibility="Never" />
+                    <ImageButton
+                        x:Name="TogglePasswordButton"
+                        Source="eye_closed.png"
+                        BackgroundColor="Transparent"
+                        WidthRequest="50"
+                        HeightRequest="50"
+                        Padding="0"
+                        HorizontalOptions="End"
+                        VerticalOptions="Center"
+                        Aspect="AspectFit"
+                        Opacity="1"
+                        Clicked="OnTogglePasswordVisibility" />
+                </Grid>
+            </Frame>
+
+            <!-- Botao de Login -->
+            <Button
+                x:Name="LoginButton"
+                Text="Login"
+                BackgroundColor="#6C4CD3"
+                TextColor="White"
+                FontAttributes="Bold"
+                HeightRequest="50"
+                CornerRadius="25"
+                Clicked="OnLoginClicked" />
+
+            <!-- Link de Cadastro  -->
+            <Label HorizontalOptions="Center" FontSize="14" TextColor="#666">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Não tem uma conta? " />
+                        <Span Text="Cadastre-se"
+                              TextDecorations="Underline"
+                              TextColor="#6C4CD3" />
+                    </FormattedString>
+                </Label.FormattedText>
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnRegisterTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

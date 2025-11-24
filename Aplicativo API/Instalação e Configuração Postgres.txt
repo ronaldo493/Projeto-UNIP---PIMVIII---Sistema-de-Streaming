@@ -1,0 +1,22 @@
+Instalar PostgreSQL
+
+Baixe e instale PostgreSQL: https://www.postgresql.org/download/
+
+Durante a instalação, anote:
+
+Usuário: postgres
+
+Senha: @@123abc
+
+Porta: 5432 (padrão)
+
+2️⃣ Criar banco local
+
+Abra o pgAdmin ou terminal e rode:
+
+psql -U postgres -c "CREATE DATABASE StreamingDB;"
+
+Substitua postgres pela senha que você escolheu na instalação, se necessário.
+
+3️⃣ Restaurar dump
+backup.sql -> psql -U postgres -d StreamingDB -f caminho\para\backup.sql

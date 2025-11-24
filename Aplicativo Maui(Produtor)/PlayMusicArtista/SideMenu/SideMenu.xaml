@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlayMusicArtista.SideMenu.SideMenu"
+             BackgroundColor="#303030"
+             VerticalOptions="Fill"
+             HorizontalOptions="Fill">
+
+	<Grid>
+		<VerticalStackLayout Padding="10" Spacing="10">
+
+            <Image x:Name="ImgLogo"
+                   Source="logo.png"
+                   HeightRequest="45"
+                   WidthRequest="45">
+
+                <Image.Clip>
+                    <EllipseGeometry x:Name="LogoClip"
+                                     Center="22.5,22.5"
+                                     RadiusX="22.5"
+                                     RadiusY="22.5" />
+                </Image.Clip>
+
+            </Image>
+
+            <!-- Main -->
+            <Frame x:Name="FrameMain"
+                   HasShadow="False"
+                   Padding="8"
+                   CornerRadius="8"
+                   BackgroundColor="Transparent">
+
+                <HorizontalStackLayout>
+                    <Image Source="main.png" WidthRequest="26" HeightRequest="26"/>
+                    <Label x:Name="LblMain" Text="Pagina Inicial" TextColor="White" Margin="10,0,0,0" IsVisible="False"/>
+                </HorizontalStackLayout>
+
+                <Frame.GestureRecognizers>
+
+                    <!-- Hover -->
+                    <PointerGestureRecognizer
+                        PointerEntered="OnHoverEnter"
+                        PointerExited="OnHoverExit" />
+
+                    <!-- Clique -->
+                    <TapGestureRecognizer Tapped="Main_Tapped"/>
+
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <!-- Minhas playlists -->
+            <Frame x:Name="FramePlaylist"
+                   HasShadow="False"
+                   Padding="8"
+                   CornerRadius="8"
+                   BackgroundColor="Transparent">
+
+                <HorizontalStackLayout>
+                    <Image Source="playlist.png" WidthRequest="26" HeightRequest="26"/>
+                    <Label x:Name="LblPlaylist" Text="Minhas Playlists" TextColor="White" Margin="10,0,0,0" IsVisible="False"/>
+                </HorizontalStackLayout>
+
+                <Frame.GestureRecognizers>
+
+                    <!-- Hover -->
+                    <PointerGestureRecognizer
+                        PointerEntered="OnHoverEnter"
+                        PointerExited="OnHoverExit" />
+
+                    <!-- Clique -->
+                    <TapGestureRecognizer Tapped="Playlist_Tapped"/>
+
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <!-- PERFIL -->
+            <Frame x:Name="FramePerfil"
+                   HasShadow="False"
+                   Padding="8"
+                   CornerRadius="8"
+                   BackgroundColor="Transparent">
+
+                <HorizontalStackLayout>
+                    <Image Source="user.png" WidthRequest="26" HeightRequest="26"/>
+                    <Label x:Name="LblPerfil" Text="Perfil" TextColor="White" Margin="10,0,0,0" IsVisible="False"/>
+                </HorizontalStackLayout>
+
+                <Frame.GestureRecognizers>
+
+                    <!-- Hover -->
+                    <PointerGestureRecognizer
+                        PointerEntered="OnHoverEnter"
+                        PointerExited="OnHoverExit" />
+
+                    <!-- Clique -->
+                    <TapGestureRecognizer Tapped="Perfil_Tapped"/>
+
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <!-- SAIR -->
+			<Frame x:Name="FrameSair"
+                   HasShadow="False"
+                   Padding="8"
+                   CornerRadius="8"
+                   BackgroundColor="Transparent">
+				
+
+				<HorizontalStackLayout>
+					<Image Source="logout.png" WidthRequest="26" HeightRequest="26"/>
+					<Label x:Name="LblSair" Text="Sair" TextColor="White" Margin="10,0,0,0" IsVisible="False"/>
+				</HorizontalStackLayout>
+
+				<Frame.GestureRecognizers>
+
+					<!-- Hover -->
+					<PointerGestureRecognizer
+                        PointerEntered="OnHoverEnter"
+                        PointerExited="OnHoverExit" />
+
+					<!-- Clique -->
+					<TapGestureRecognizer Tapped="Sair_Tapped"/>
+
+				</Frame.GestureRecognizers>
+			</Frame>
+
+		</VerticalStackLayout>
+
+		<!-- Click fora abre/fecha o menu -->
+		<Grid.GestureRecognizers>
+			<TapGestureRecognizer Tapped="OnMenuTapped"/>
+		</Grid.GestureRecognizers>
+
+	</Grid>
+</ContentView>

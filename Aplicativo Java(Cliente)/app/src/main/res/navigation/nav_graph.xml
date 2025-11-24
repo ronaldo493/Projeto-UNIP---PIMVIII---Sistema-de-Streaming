@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.pim8.musicplay.HomeFragment"
+        android:label="@string/title_home"
+        tools:layout="@layout/fragment_home" >
+        <action
+            android:id="@+id/action_homeFragment_to_playlistFragment"
+            app:destination="@id/nav_playlist" />
+        <action
+            android:id="@+id/action_homeFragment_to_nowPlayingFragment"
+            app:destination="@id/nav_now_playing" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_playlist"
+        android:name="com.pim8.musicplay.PlaylistFragment"
+        android:label="@string/title_playlist"
+        tools:layout="@layout/fragment_playlist" >
+        <action
+            android:id="@+id/action_playlistFragment_to_nowPlayingFragment"
+            app:destination="@id/nav_now_playing" />
+        <argument
+            android:name="playlist"
+            app:argType="com.pim8.musicplay.Playlist"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <action
+            android:id="@+id/action_playlistFragment_to_commentsFragment"
+            app:destination="@id/nav_comments" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_comments"
+        android:name="com.pim8.musicplay.CommentsFragment"
+        android:label="@string/title_comments"
+        tools:layout="@layout/fragment_comments">
+        <argument
+            android:name="playlistId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_profile"
+        android:name="com.pim8.musicplay.ProfileFragment"
+        android:label="@string/title_profile"
+        tools:layout="@layout/fragment_profile" >
+        <action
+            android:id="@+id/action_nav_profile_to_editProfileFragment"
+            app:destination="@id/nav_edit_profile" />
+    </fragment>
+    <fragment
+        android:id="@+id/nav_edit_profile"
+        android:name="com.pim8.musicplay.EditProfileFragment"
+        android:label="@string/title_edit_profile"
+        tools:layout="@layout/fragment_edit_profile" >
+        <action
+            android:id="@+id/action_editProfileFragment_to_changePasswordFragment"
+            app:destination="@id/nav_change_password" />
+    </fragment>
+    <fragment
+        android:id="@+id/nav_now_playing"
+        android:name="com.pim8.musicplay.NowPlayingFragment"
+        android:label="@string/title_now_playing"
+        tools:layout="@layout/fragment_now_playing" >
+        <action
+            android:id="@+id/action_nowPlayingFragment_to_nav_home"
+            app:destination="@id/nav_home" />
+        <argument
+            android:name="conteudo"
+            app:argType="com.pim8.musicplay.Conteudo" />
+        <argument
+            android:name="playlistConteudo"
+            app:argType="com.pim8.musicplay.Conteudo[]"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="currentTrackIndex"
+            app:argType="integer"
+            android:defaultValue="-1" />
+    </fragment>
+    <fragment
+        android:id="@+id/nav_change_password"
+        android:name="com.pim8.musicplay.ChangePasswordFragment"
+        android:label="@string/title_change_password"
+        tools:layout="@layout/fragment_change_password" />
+</navigation>

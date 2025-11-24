@@ -1,0 +1,4 @@
+-Adicionar Logo em todo o aplicativo
+-Corrigir interação em Botões
+-Adicionar Pagina de Visualização das musicas dos artistas
+-Adicionar titulo em telas

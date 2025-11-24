@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="PlayMusicArtista.Musicas.AdicionarMusicaPage"
+    BackgroundColor="#1E1E1E"
+    Padding="20">
+
+    <VerticalStackLayout Spacing="15">
+
+        <Label Text="Adicionar Musica"
+               FontSize="26"
+               FontAttributes="Bold"
+               TextColor="White"
+               HorizontalOptions="Center"/>
+
+        <!-- Titulo -->
+        <Entry x:Name="TituloEntry"
+               Placeholder="Titulo da musica"
+               TextColor="White"
+               PlaceholderColor="#888"
+               FontSize="18"/>
+
+        <!-- Tipo -->
+        <Entry x:Name="TipoEntry"
+               Placeholder="Tipo (ex: Musica)"
+               TextColor="White"
+               PlaceholderColor="#888"
+               FontSize="18"/>
+
+        <!-- Seleção da IMAGEM -->
+        <Button Text="Selecionar Imagem"
+                Clicked="SelecionarImagem_Clicked"/>
+
+        <Image x:Name="PreviewImagem"
+               HeightRequest="150"
+               Aspect="AspectFill"
+               IsVisible="False"/>
+
+        <!-- Seleção da MuSICA -->
+        <Button Text="Selecionar Arquivo de Musica"
+                Clicked="SelecionarMusica_Clicked"/>
+
+        <Label x:Name="MusicaSelecionadaLabel"
+               TextColor="White"
+               FontSize="14"
+               IsVisible="False"/>
+
+        <!-- Botão salvar -->
+        <Button Text="Salvar Musica"
+                BackgroundColor="#6C63FF"
+                TextColor="White"
+                FontAttributes="Bold"
+                Clicked="Salvar_Clicked"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>

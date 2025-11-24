@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlayMusicArtista.Perfil.EditProfilePage"
+             BackgroundColor="#1E1E1E"
+             Title="Editar Perfil">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="18">
+
+            <Frame WidthRequest="120" HeightRequest="120" CornerRadius="999" BackgroundColor="#333" HorizontalOptions="Center" HasShadow="True" x:Name="FotoFrame">
+                <Image x:Name="PreviewImagem" Source="profile_placeholder.png" Aspect="AspectFill" />
+            </Frame>
+
+            <Frame CornerRadius="8" Padding="10" HasShadow="False" BackgroundColor="#F5F5F5">
+                <Entry x:Name="NomeEntry" Placeholder="Nome completo" BackgroundColor="Transparent" TextColor="Black" PlaceholderColor="#888" />
+            </Frame>
+
+            <Frame CornerRadius="8" Padding="10" HasShadow="False" BackgroundColor="#F5F5F5">
+                <Entry x:Name="EmailEntry" Placeholder="E-mail" Keyboard="Email" BackgroundColor="Transparent" TextColor="Black" PlaceholderColor="#888" />
+            </Frame>
+
+            <!-- Senha opcional: somente para alterar senha; se vazio, não altera -->
+            <Frame CornerRadius="8" Padding="10" HasShadow="False" BackgroundColor="#F5F5F5">
+                <Entry x:Name="SenhaEntry" Placeholder="Nova senha" IsPassword="True" BackgroundColor="Transparent" TextColor="Black" PlaceholderColor="#888" />
+            </Frame>
+
+            <HorizontalStackLayout Spacing="12">
+                <Button Text="Salvar" x:Name="BtnSalvar" Clicked="BtnSalvar_Clicked" BackgroundColor="#444" TextColor="White" HeightRequest="48" CornerRadius="10" HorizontalOptions="FillAndExpand" />
+                <Button Text="Cancelar" x:Name="BtnCancelar" Clicked="BtnCancelar_Clicked" BackgroundColor="#444" TextColor="White" HeightRequest="48" CornerRadius="10" HorizontalOptions="FillAndExpand" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
